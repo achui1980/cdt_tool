@@ -1,0 +1,56 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">统计计算器</view>
+    <view class="tab-bar">
+      <view class="tab {{currentTab === 'list' ? 'active' : ''}}" 
+            bindtap="switchTab" 
+            data-tab="list">统计指标</view>
+      <view class="tab {{currentTab === 'batch' ? 'active' : ''}}" 
+            bindtap="switchTab" 
+            data-tab="batch">批量计算</view>
+    </view>
+  </view>
+
+  <!-- 统计指标列表 -->
+  <scroll-view scroll-y="true" class="content-area" wx:if="{{currentTab === 'list'}}">
+    <view class="stats-grid">
+      <view class="stat-card" 
+            wx:for="{{statsList}}" 
+            wx:key="type"
+            bindtap="navigateToDetail"
+            data-type="{{item.type}}">
+        <view class="card-content">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.shortDesc}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 批量计算视图 -->
+  <scroll-view scroll-y="true" class="content-area" wx:if="{{currentTab === 'batch'}}">
+    <view class="batch-container">
+      <view class="batch-input-section">
+        <textarea class="batch-input-area" 
+                  placeholder="输入数字，用空格、逗号或换行分隔" 
+                  value="{{batchInput}}" 
+                  bindinput="bindBatchInput"></textarea>
+        <button class="batch-calc-button" 
+                type="primary"
+                bindtap="calculateBatch">计算</button>
+      </view>
+
+      <view wx:if="{{error}}" class="error-message">{{error}}</view>
+      
+      <view class="batch-results" wx:if="{{batchResults}}">
+        <view class="batch-result-item" 
+              wx:for="{{batchResults}}" 
+              wx:key="key">
+          <text class="result-label">{{item.label}}:</text>
+          <text class="result-value">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

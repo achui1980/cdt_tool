@@ -1,0 +1,40 @@
+<!--pages/detail/detail.wxml-->
+<view class="detail-container">
+  <view class="header">
+    <view class="title">{{statInfo.title}}</view>
+  </view>
+
+  <view class="content">
+    <view class="info-section">
+      <view class="section-title">概念说明</view>
+      <view class="section-content">{{statInfo.description}}</view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">计算公式</view>
+      <view class="section-content formula">{{statInfo.formula}}</view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">使用场景</view>
+      <view class="section-content">{{statInfo.usage}}</view>
+    </view>
+
+    <view class="calc-section">
+      <view class="section-title">数据计算</view>
+      <textarea class="input-area" 
+                placeholder="输入数字，用空格、逗号或换行分隔" 
+                value="{{inputData}}" 
+                bindinput="bindInput">
+      </textarea>
+      <view class="button-row">
+        <button class="calc-btn" bindtap="calculate">计算</button>
+      </view>
+      <view class="error-message" wx:if="{{error}}">{{error}}</view>
+      <view class="result" wx:if="{{result}}">
+        <text class="result-label">计算结果：</text>
+        <text class="result-value">{{result}}</text>
+      </view>
+    </view>
+  </view>
+</view>
